@@ -69,5 +69,6 @@ toc:
     - file: content/logistic_neural_network_regression.py
   - section: Deep Learning
     children:
-    - file: content/backpropagation.py
+    - file: content/logistic_neural_network_regression.py
+    #- file: content/backpropagation.py
     
