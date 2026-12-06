@@ -26,8 +26,8 @@ jobs:
           python-version: '3.13'
 
       - name: Install marimo-book
-         run: pip install -r requirements.txt
-      #  run: pip install marimo-book
+        run: pip install -r requirements.txt
+        #run: pip install marimo-book
 
       # If your notebooks depend on other libraries to execute (numpy,
       # pandas, your domain packages), install them here too:
