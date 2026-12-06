@@ -1,19 +1,17 @@
 [project]
-name = "bootcamp-matematicas"
+name = "juan"
 version = "0.1.0"
 description = "Add your description here"
 readme = "README.md"
-requires-python = ">=3.11"
+requires-python = ">=3.13"
 dependencies = [
-    "algo-optim-mod04",
-    "jax>=0.8.1",
-    "marimo>=0.18.1",
-    "matplotlib>=3.10.7",
-    "numdifftools>=0.9.41",
-    "numpy>=2.3.5",
-    "scikit-learn>=1.7.2",
+    "flax>=0.12.12",
+    "jax>=0.12.1",
+    "marimo-book>=0.1.48",
+    "matplotlib>=3.11.2",
+    "numpy>=2.5.5",
+    "optax>=0.2.9",
+    "scikit-learn>=1.9.1",
+    "statsmodels>=0.15.0",
     "sympy>=1.14.0",
 ]
-
-[tool.uv.sources]
-algo-optim-mod04 = { git = "https://github.com/milocortes/algo_optim_mod04.git", rev = "main" }

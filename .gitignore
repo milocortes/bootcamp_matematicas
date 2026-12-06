@@ -12,4 +12,5 @@ wheels/
 # marimo
 __marimo__/
 
-
+_site_src/
+.marimo_book_cache/
