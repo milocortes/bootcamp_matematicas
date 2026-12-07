@@ -1072,7 +1072,6 @@ def _():
         org = "milocortes",
         repo = "bootcamp_matematicas"
     )
-
     return (fs,)
 
 
@@ -1090,16 +1089,25 @@ def _(fs, np):
 
     with fs.open("dataset/mnist/test_labels.npy") as _f: 
         y_test = np.load(_f)
-    return x_test, x_train, y_test, y_train
 
-
-@app.cell
-def _(ActivationLayer, FullyConnectedLayer, Network, np, y_test, y_train):
     x_train = x_train.reshape(x_train.shape[0], 1, 14*14)
     x_train /= 255
     x_test = x_test.reshape(x_test.shape[0], 1, 14*14)
     x_test /= 255
+    return x_test, x_train, y_test, y_train
 
+
+@app.cell
+def _(
+    ActivationLayer,
+    FullyConnectedLayer,
+    Network,
+    np,
+    x_test,
+    x_train,
+    y_test,
+    y_train,
+):
     #  Build the network using sigmoid activations
     net_fc = Network()
     net_fc.add(FullyConnectedLayer(14*14, 100))
@@ -1125,8 +1133,7 @@ def _(ActivationLayer, FullyConnectedLayer, Network, np, y_test, y_train):
     print("accuracy = %0.7f" % (np.diag(cm).sum() / cm.sum(),))
     print()
 
-
-    return x_test, x_train
+    return
 
 
 @app.cell(hide_code=True)
