@@ -447,10 +447,6 @@ def _(mo):
     ### Libro : Introduction to Computational Economics Using Fortran
     #### Capítulo 3. Numerical Solution Methods. Ejercicio 2.4
 
-    <center>
-    <img src="https://github.com/milocortes/mod_04_concentracion/blob/ccm-2025/src/notebooks/python/compu_fortran.jpg?raw=true" alt="\" width="400" height="400">
-    </center
-
     Considera el siguiente problema de optimización intertemporal de los hogares: La función de utilidad de los hogares está dada por
 
     $$
@@ -560,15 +556,13 @@ def _(MomentumNesterov, np):
     return
 
 
+
 @app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ### Libro : Ensemble Methods for Machine Learning
     #### Capítulo : Sequential Ensembles: Gradient Boosting
 
-    <center>
-    <img src="https://github.com/milocortes/mod_04_concentracion/blob/ccm-2025/src/notebooks/python/ensambles.jpg?raw=true" alt="\" width="400" height="400">
-    </center>
 
     **Gradient Descent over Loss Functions for Training**
 
