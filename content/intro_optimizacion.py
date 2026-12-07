@@ -126,11 +126,20 @@ def _(mo):
 
     El contorno de la función es
 
+    <center>
+    <img src="https://github.com/milocortes/bootcamp_matematicas/blob/2026/images/funcion_min_01-eps-converted-to.png?raw=true" alt="\" width="600" height="600">
+    </center>
+
 
     La región factible es el conjunto de puntos que satisfacen todas las
     restricciones.
 
+    <center>
+    <img src="https://github.com/milocortes/bootcamp_matematicas/blob/2026/images/inequality_funcion_min_01.png?raw=true" alt="\" width="600" height="600">
+    </center>
+
     El punto $x^*$ es la solución al problema.
+
     ///
     """)
     return
@@ -301,9 +310,20 @@ def _(mo):
 
 @app.cell(hide_code=True)
 def _(mo):
-    mo.md(r"""
-    Aquí voy a poner la imagen de los puntos
-    """)
+    # Render an image from a URL
+    mo.hstack([
+        mo.image(
+            src="https://github.com/milocortes/bootcamp_matematicas/blob/2026/images/puntos_criticos.png?raw=true",
+            alt="Marimo logo",
+            width=600,
+            height=400,
+            rounded=True,
+            caption="Puntos Críticos. Tomado de Kochenderfer and Wheeler (2019)",
+        )
+    ], justify="center")
+
+
+
     return
 
 
@@ -351,6 +371,11 @@ def _(mo):
 def _(mo):
     mo.md(r"""
     Desafortunadamente, no todos los puntos con primera derivada y segunda derivada igual a cero son mı́nimos locales, como se muestra a continuación:
+
+    <center>
+    <img src="https://github.com/milocortes/bootcamp_matematicas/blob/2026/images/condiciones_necesarias.png?raw=true" alt="\" width="800" height="600">
+        Tomado de Kochenderfer and Wheeler (2019)
+    </center>
     """)
     return
 
@@ -373,6 +398,11 @@ def _(mo):
     El gradiente apunta en la dirección del ascenso más pronunciado del **hiperplano** tangente.
 
     El gradiente apunta en la dirección de máximo cambio en el valor de la función.
+
+
+    <center>
+    <img src="https://github.com/milocortes/bootcamp_matematicas/blob/2026/images/gradiente.png?raw=true" alt="\" width="400" height="400">
+    </center>
     """)
     return
 
@@ -462,6 +492,11 @@ def _(mo):
 def _(mo):
     mo.md(r"""
     Las siguientes figuras son ejemplos de funciones multivariadas donde se satisface la FONC.
+
+    <center>
+    <img src="https://github.com/milocortes/bootcamp_matematicas/blob/2026/images/multivariado_fonc.png?raw=true" alt="\" width=900" height="400">
+        Tomado de Kochenderfer and Wheeler (2019)
+    </center>
     """)
     return
 
@@ -506,9 +541,17 @@ def _(mo):
 
 @app.cell(hide_code=True)
 def _(mo):
-    mo.md(r"""
-    Poner imagen
-    """)
+    # Render an image from a URL
+    mo.hstack([
+        mo.image(
+            src="https://github.com/milocortes/bootcamp_matematicas/blob/2026/images/montania_desc_grad.png?raw=true",
+            alt="Marimo logo",
+            width=500,
+            height=300,
+            rounded=True,
+            caption="Puntos Críticos. Tomado de Durr y Sick (2020). Probabilistic deep learning",
+        )
+    ], justify="center")
     return
 
 
@@ -740,9 +783,24 @@ def _(mo):
 
 @app.cell(hide_code=True)
 def _(mo):
-    mo.md(r"""
-    Aquí poner imagen
-    """)
+    shannon = mo.image(
+        src="https://github.com/milocortes/bootcamp_matematicas/blob/2026/images/EMA0.png?raw=true",
+        #alt="Logo de Marimo",
+        width=400,
+        height="auto",
+        rounded=True,
+        #caption="Logo oficial",
+    )
+    shannon_1948 = mo.image(
+        src="https://github.com/milocortes/bootcamp_matematicas/blob/2026/images/EMA1.png?raw=true",
+        #alt="Logo de Marimo",
+        width=400,
+        height="auto",
+        rounded=True,
+        #caption="Logo oficial",
+    )
+
+    mo.hstack([shannon, shannon_1948], justify="center", gap=2)
     return
 
 

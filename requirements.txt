@@ -634,6 +634,7 @@ fsspec==2026.9.0 \
     # via
     #   etils
     #   gcsfs
+    #   juan
 gcsfs==2026.10.1 \
     --hash=sha256:037e7e1fa695f12719eeb778be6453085dce0ecd8b17ef1dbeecbbce05fa3b60 \
     --hash=sha256:ebdd435946894c47b17a2e4ac2d5f2832e8cde520e227db65d9b901c01fd7d28

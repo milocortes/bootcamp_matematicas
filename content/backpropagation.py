@@ -1,6 +1,6 @@
 import marimo
 
-__generated_with = "0.23.14"
+__generated_with = "0.25.2"
 app = marimo.App(width="medium")
 
 
@@ -97,7 +97,7 @@ def _(mo):
         width=600,
         height=400,
         rounded=True,
-        caption="Marimo logo",
+        caption="Backpropagation",
     )
     return
 
@@ -1065,13 +1065,36 @@ def _(mo):
 
 
 @app.cell
-def _(ActivationLayer, FullyConnectedLayer, Network, np):
-    #  Load, reshape, and scale the data
-    x_train = np.load("dataset/mnist/train_images_small.npy")
-    x_test  = np.load("dataset/mnist/test_images_small.npy")
-    y_train = np.load("dataset/mnist/train_labels_vector.npy")
-    y_test  = np.load("dataset/mnist/test_labels.npy")
+def _():
+    from fsspec.implementations.github import GithubFileSystem
 
+    fs = GithubFileSystem(
+        org = "milocortes",
+        repo = "bootcamp_matematicas"
+    )
+
+    return (fs,)
+
+
+@app.cell
+def _(fs, np):
+    #  Load, reshape, and scale the data
+    with fs.open("dataset/mnist/train_images_small.npy") as _f: 
+        x_train = np.load(_f)
+
+    with fs.open("dataset/mnist/test_images_small.npy") as _f: 
+        x_test = np.load(_f)
+
+    with fs.open("dataset/mnist/train_labels_vector.npy") as _f: 
+        y_train = np.load(_f)
+
+    with fs.open("dataset/mnist/test_labels.npy") as _f: 
+        y_test = np.load(_f)
+    return x_test, x_train, y_test, y_train
+
+
+@app.cell
+def _(ActivationLayer, FullyConnectedLayer, Network, np, y_test, y_train):
     x_train = x_train.reshape(x_train.shape[0], 1, 14*14)
     x_train /= 255
     x_test = x_test.reshape(x_test.shape[0], 1, 14*14)
@@ -1101,7 +1124,9 @@ def _(ActivationLayer, FullyConnectedLayer, Network, np):
     print()
     print("accuracy = %0.7f" % (np.diag(cm).sum() / cm.sum(),))
     print()
-    return
+
+
+    return x_test, x_train
 
 
 @app.cell(hide_code=True)
