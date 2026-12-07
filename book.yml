@@ -57,6 +57,7 @@ toc:
     - file: content/intro_optimizacion.py
   - section: Algoritmos de Optimización de Primer Orden
     children:
+    - file: content/algoritmos_primer_orden.py
     - file: content/descenso_gradiente.py
   - section: Aplicaciones Algoritmos de Optimización de Primer Orden
     children:

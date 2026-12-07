@@ -1,26 +1,24 @@
-# Introducción
-
-Bootcamp de Matemáticas para la Maestría en Ciencia de Datos y Políticas Públicas
+# Bootcamp de Matemáticas para la Maestría en Ciencia de Datos y Políticas Públicas
 
 ## Contenido
-* [Introducción a optimización]().
-    - Maximización o minimización.
-    - Formulación matemática.
-    - Restricciones y regiones factibles.
-    - Soluciones locales y globales.
-* [Algoritmo de Descenso de Gradiente](https://milocortes.github.io/bootcamp_matematicas/laboratorios/descenso_gradiente/index.html).
-    - Derivadas.
-    - Derivadas en múltiples dimensiones.
-    - Gradientes.
-    - Implementación del algoritmo de Descenso de Gradiente.
-* [Aplicación Algoritmos de Optimización de Primer Orden](https://milocortes.github.io/bootcamp_matematicas/laboratorios/aplicaciones_primer_orden/index.html)
+* [Introducción a optimización](https://milocortes.github.io/bootcamp_matematicas/intro_optimizacion/).
+* Algoritmos de Optimización de Primer Orden.
+    - [Algoritmos de Primer Orden](https://milocortes.github.io/bootcamp_matematicas/algoritmos_primer_orden/)
+    - [Descenso por Gradiente (Steepest Descent)](https://milocortes.github.io/bootcamp_matematicas/descenso_gradiente/)
+* Optimización para Machine Learning
+    - [Optimización para Machine Learning : Modelo Lineal](https://milocortes.github.io/bootcamp_matematicas/optimizacion_machine_learning/)
+    - [Cross-Entropy Loss](https://milocortes.github.io/bootcamp_matematicas/cross_entropy_loss/)
+    - [Regresión Logistica](https://milocortes.github.io/bootcamp_matematicas/regresion_logistica/)
+    - [Logistic Neural Network Regression](https://milocortes.github.io/bootcamp_matematicas/logistic_neural_network_regression/)
+* Deep Learning
+    - [Backpropagation](https://milocortes.github.io/bootcamp_matematicas/backpropagation/)
 
 ## Descarga del repositorio
 
 Para descargar el repositorio utiliza la instrucción:
 
 ```
-git clone https://github.com/milocortes/bootcamp_matematicas.git
+git clone -b 2026 https://github.com/milocortes/bootcamp_matematicas.git
 ```
 
 ## Sincronización del ambiente virtual
@@ -38,14 +36,6 @@ Para iniciar Marimo, ejecutamos :
 
 ```bash 
 uv run marimo edit
-```
-
-#### Inicio del servicio de Jupyter Notebook
-
-Para iniciar Jupyter Notebook, ejecutamos :
-
-```bash 
-uv run --with jupyter jupyter notebook
 ```
 
 ## Recursos adicionales

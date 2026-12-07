@@ -1,15 +1,17 @@
 # Bootcamp de Matemáticas para la Maestría en Ciencia de Datos y Políticas Públicas
 
 ## Contenido
-* [Introducción a optimización]().
-* [Algoritmos de Optimización de Primer Orden]().
+* [Introducción a optimización](https://milocortes.github.io/bootcamp_matematicas/intro_optimizacion/).
+* Algoritmos de Optimización de Primer Orden.
+    - [Algoritmos de Primer Orden](https://milocortes.github.io/bootcamp_matematicas/algoritmos_primer_orden/)
+    - [Descenso por Gradiente (Steepest Descent)](https://milocortes.github.io/bootcamp_matematicas/descenso_gradiente/)
 * Optimización para Machine Learning
-    - [Optimización para Machine Learning : Modelo Lineal]()
-    - [Cross-Entropy Loss]()
-    - [Regresión Logistica]()
-    - [Logistic Neural Network Regression]()
+    - [Optimización para Machine Learning : Modelo Lineal](https://milocortes.github.io/bootcamp_matematicas/optimizacion_machine_learning/)
+    - [Cross-Entropy Loss](https://milocortes.github.io/bootcamp_matematicas/cross_entropy_loss/)
+    - [Regresión Logistica](https://milocortes.github.io/bootcamp_matematicas/regresion_logistica/)
+    - [Logistic Neural Network Regression](https://milocortes.github.io/bootcamp_matematicas/logistic_neural_network_regression/)
 * Deep Learning
-    - [Backpropagation]()
+    - [Backpropagation](https://milocortes.github.io/bootcamp_matematicas/backpropagation/)
 
 ## Descarga del repositorio
 

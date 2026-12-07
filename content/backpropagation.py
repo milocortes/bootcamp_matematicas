@@ -48,11 +48,11 @@ def _(mo):
 @app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
-    Simbolicamente, podemos escribir la función de perdida como $L(\boldsymbol{\theta})$, donde $\boldsymbol{\theta}$ es un vector de todos los pesos y sesgos de la red.
+    Simbolicamente, podemos escribir la función de perdida como $L(\mathbf{\theta})$, donde $\mathbf{\theta}$ es un vector de todos los pesos y sesgos de la red.
 
-    Nuestro objetivo es movernos a través del espacio de la función de pérdida para encontrar el mínimo, los valores específicos de $\boldsymbol{\theta}$ que generan la mínima pérdida $L$.
+    Nuestro objetivo es movernos a través del espacio de la función de pérdida para encontrar el mínimo, los valores específicos de $\mathbf{\theta}$ que generan la mínima pérdida $L$.
 
-    Conseguiremos este objetivo al usar el gradiente de $L(\boldsymbol{\theta})$.
+    Conseguiremos este objetivo al usar el gradiente de $L(\mathbf{\theta})$.
 
     Por lo tanto, para entrenar una red neuronal via descenso por gradiente, necesitamos conocer la contribución de cada peso y sesgo a la función de pérdida; esto es, necesitamos conocer  $\frac{\partial L}{\partial w}$ para cada peso (o sesgo) $w$.
     """)
@@ -222,12 +222,12 @@ def _(mo):
     Por lo tanto, pensando en términos de pesos y sesgos, podemos escribir la función de pérdida como:
 
     $$
-    L=L\left(w_0, w_1, w_2, w_3, w_4, w_5, b_0, b_1, b_2 ; x_0, x_1, y\right)=L(\boldsymbol{\theta} ; \mathbf{x}, y)
+    L=L\left(w_0, w_1, w_2, w_3, w_4, w_5, b_0, b_1, b_2 ; x_0, x_1, y\right)=L(\mathbf{\theta} ; \mathbf{x}, y)
     $$
 
-    donde $\boldsymbol{\theta}$ representa los pesos y los sesgos, las cuales son variables. Las partes después del punto y coma son constantes : el vector de entrada $\boldsymbol{x} = (x_0, x_1)$ y la etiqueta asociada $y$.
+    donde $\mathbf{\theta}$ representa los pesos y los sesgos, las cuales son variables. Las partes después del punto y coma son constantes : el vector de entrada $\mathbf{x} = (x_0, x_1)$ y la etiqueta asociada $y$.
 
-    Necesitamos el gradiente de la función de pérdida $\nabla L(\boldsymbol{\theta} ; \mathbf{x}, y)$. Explícitamente, necesitamos todas las derivadas parciales para todos los pesos y sesgos : nueve derivadas parciales en total.
+    Necesitamos el gradiente de la función de pérdida $\nabla L(\mathbf{\theta} ; \mathbf{x}, y)$. Explícitamente, necesitamos todas las derivadas parciales para todos los pesos y sesgos : nueve derivadas parciales en total.
     """)
     return
 
@@ -517,10 +517,10 @@ def _(mo):
     es
 
     $$
-    b_2 \leftarrow b_2-\eta\left(\left.\frac{1}{m} \sum_{i=0}^{m-1} \frac{\partial L}{\partial b_2}\right|_{\boldsymbol{x}_i}\right)
+    b_2 \leftarrow b_2-\eta\left(\left.\frac{1}{m} \sum_{i=0}^{m-1} \frac{\partial L}{\partial b_2}\right|_{\mathbf{x}_i}\right)
     $$
 
-    where $\eta=0.1$ is the learning rate and $m$ is the number of samples in the training set. The summation is over the partial for $b_2$ evaluated for each input sample, $\mathbf{x}_{\boldsymbol{i}}$, the average value of which, multiplied by the learning rate, is used to adjust $b_2$ for the next epoch. Another name we frequently use for the learning rate is step size. This parameter controls how quickly the weights and biases of the network step through the loss landscape toward a minimum value.
+    where $\eta=0.1$ is the learning rate and $m$ is the number of samples in the training set. The summation is over the partial for $b_2$ evaluated for each input sample, $\mathbf{x}_{\mathbf{i}}$, the average value of which, multiplied by the learning rate, is used to adjust $b_2$ for the next epoch. Another name we frequently use for the learning rate is step size. This parameter controls how quickly the weights and biases of the network step through the loss landscape toward a minimum value.
 
 
     ///
@@ -707,12 +707,12 @@ def _(mo):
     **Observación** : Las capa de una red completamente conectada pueden pensarse como vectores de funciones:
 
     $$
-    \boldsymbol{y}=\boldsymbol{f(x)}
+    \mathbf{y}=\mathbf{f(x)}
     $$
 
-    donde la entrada de la capa es $\boldsymbol{x}$ y la salida es $\boldsymbol{y}$. La entrada $\boldsymbol{x}$ es la entrada a la red para una muestra de entrenamiento o, si se trabaja con una de las capas ocultas del modelo, la salida de la capa anterior. Ambos son vectores: Cada nodo de una capa produce una única salida escalar que, al agruparse, forma $\boldsymbol{y}$, un vector que representa la salida de la capa.
+    donde la entrada de la capa es $\mathbf{x}$ y la salida es $\mathbf{y}$. La entrada $\mathbf{x}$ es la entrada a la red para una muestra de entrenamiento o, si se trabaja con una de las capas ocultas del modelo, la salida de la capa anterior. Ambos son vectores: Cada nodo de una capa produce una única salida escalar que, al agruparse, forma $\mathbf{y}$, un vector que representa la salida de la capa.
 
-    El pase hacia adelante recorre las capas de la red en orden, realizando un mapeo de $\boldsymbol{x}_i$ a $\boldsymbol{y}_i$de manera que $\boldsymbol{y}_i$ se convierte en $\boldsymbol{x}_{i+1}$, la entrada a la capa $i+1$. Después que todas las capas son procesadas, usamos la salida de la capa final, llamémosla $\boldsymbol{h}$, para calcular la perdida, $L =(\boldsymbol{x},\boldsymbol{y_\text{true}})$. La pérdida es una medida de cuánto se equivoca la red respecto a la entrada $x$, la cual determinamos comparándola con la etiqueta verdadera $\boldsymbol{y_\text{true}}$.
+    El pase hacia adelante recorre las capas de la red en orden, realizando un mapeo de $\mathbf{x}_i$ a $\mathbf{y}_i$de manera que $\mathbf{y}_i$ se convierte en $\mathbf{x}_{i+1}$, la entrada a la capa $i+1$. Después que todas las capas son procesadas, usamos la salida de la capa final, llamémosla $\mathbf{h}$, para calcular la perdida, $L =(\mathbf{x},\mathbf{y_\text{true}})$. La pérdida es una medida de cuánto se equivoca la red respecto a la entrada $x$, la cual determinamos comparándola con la etiqueta verdadera $\mathbf{y_\text{true}}$.
 
     Necesitamos propagar el valor de pérdida, o el **error**, hacia atrás a través de la red; este es el **backpropagation step**. Para hacer esto para una red totalmente conectada que utiliza vectores por capa y matrices de pesos, primero debemos ver cómo ejecutar el **forward pass**.
     """)
@@ -726,27 +726,27 @@ def _(mo):
 
 
     $$
-    \boldsymbol{y} = \boldsymbol{W}\boldsymbol{x} + \boldsymbol{b}
+    \mathbf{y} = \mathbf{W}\mathbf{x} + \mathbf{b}
     $$
 
-    donde $\boldsymbol{W}$ es la matriz de pesos, $\boldsymbol{x}$ es el vector de entrada, y $\boldsymbol{b}$ es el vector de sesgos.
+    donde $\mathbf{W}$ es la matriz de pesos, $\mathbf{x}$ es el vector de entrada, y $\mathbf{b}$ es el vector de sesgos.
 
     Para una capa de activación tenemos :
 
     $$
-    \boldsymbol{y} = \boldsymbol{\sigma}(\boldsymbol{x})
+    \mathbf{y} = \mathbf{\sigma}(\mathbf{x})
     $$
 
-    para cualquier función de activación $\boldsymbol{\sigma}$ (Nosotros continuaremos usando la función sigmoide). Aplicamos la función sigmoide escalar a cada elemento del vector de entrada para obtener el vector de salida:
+    para cualquier función de activación $\mathbf{\sigma}$ (Nosotros continuaremos usando la función sigmoide). Aplicamos la función sigmoide escalar a cada elemento del vector de entrada para obtener el vector de salida:
 
     $$
-    \boldsymbol{\sigma}(\boldsymbol{x})=\left[\sigma\left(x_0\right) \sigma\left(x_1\right) \ldots \sigma\left(x_{n-1}\right)\right]^{\top}
+    \mathbf{\sigma}(\mathbf{x})=\left[\sigma\left(x_0\right) \sigma\left(x_1\right) \ldots \sigma\left(x_{n-1}\right)\right]^{\top}
     $$
 
     La propagación hacia adelante conduce al resultado final y a la función de pérdida. La derivada de la función de pérdida con respecto a la salida de la red constituye el primer término de error. Para propagar dicho término de error hacia atrás a través del modelo, es necesario calcular cómo varía este en función de un cambio en la entrada de una capa, utilizando para ello la información sobre cómo cambia el error ante una modificación en la salida de la misma capa. En concreto, para cada capa, debemos saber cómo calcular
 
     $$
-    \frac{\partial E}{\partial \boldsymbol{x}}
+    \frac{\partial E}{\partial \mathbf{x}}
     $$
     """)
     return
@@ -758,21 +758,21 @@ def _(mo):
     necesitamos saber cómo varía el término de error ante un cambio en la entrada a la capa dado :
 
     $$
-    \frac{\partial E}{\partial \boldsymbol{y}}
+    \frac{\partial E}{\partial \mathbf{y}}
     $$
 
     es decir, cómo cambia el término de error ante una variación en la salida de la capa. La regla de la cadena nos indica cómo hacerlo:
 
     $$
-    \frac{\partial E}{\partial \boldsymbol{x}}=\frac{\partial E}{\partial \boldsymbol{y}} \frac{\partial \boldsymbol{y}}{\partial \boldsymbol{x}}
+    \frac{\partial E}{\partial \mathbf{x}}=\frac{\partial E}{\partial \mathbf{y}} \frac{\partial \mathbf{y}}{\partial \mathbf{x}}
     $$
 
     donde $\partial E / \partial \mathbf{x}$ para la capa $l$ se convierte en $\partial E / \partial y$ para la capa $l-1$ en la medida que nos movemos hacia atrás en la red.
 
     Operacionalmente, el algoritmo Backpropagation sigue los siguientes pasos:
 
-    - Ejecutar las propapagión hacia adelante para mapear $\boldsymbol{x} \rightarrow \boldsymbol{y}$, capa por capa, para obtener la capa de salida $\boldsymbol{h}$.
-    - Calcular el valor de la derivada de la función de pérdida usando $\boldsymbol{h}$ y $\boldsymbol{y_{\text{true}}}$; $\partial E / \partial y$ para la capa de salida.
+    - Ejecutar las propapagión hacia adelante para mapear $\mathbf{x} \rightarrow \mathbf{y}$, capa por capa, para obtener la capa de salida $\mathbf{h}$.
+    - Calcular el valor de la derivada de la función de pérdida usando $\mathbf{h}$ y $\mathbf{y_{\text{true}}}$; $\partial E / \partial y$ para la capa de salida.
     - Repetir el procedimiento para todas las capas anteriores a fin de realizar el cálculo $\partial E / \partial \mathbf{x}$ a partir de $\partial E / \partial y$, generando que $\partial E / \partial \mathbf{x}$ para la capa $l$ se convierte en $\partial E / \partial y$ para la capa $l-1$
 
     Este algoritmo propaga el término de error hacia atrás a través de la red. Veamos cómo obtener las derivadas parciales necesarias según el tipo de capa, comenzando por la capa de activación.
@@ -787,10 +787,10 @@ def _(mo):
 
     $$
     \begin{aligned}
-    \frac{\partial E}{\partial \boldsymbol{x}} & =\frac{\partial E}{\partial y} \frac{\partial \boldsymbol{y}}{\partial \boldsymbol{x}} \\
+    \frac{\partial E}{\partial \mathbf{x}} & =\frac{\partial E}{\partial y} \frac{\partial \mathbf{y}}{\partial \mathbf{x}} \\
     & =\left[\frac{\partial E}{\partial y_0} \frac{\partial y_0}{\partial x_0} \frac{\partial E}{\partial y_1} \frac{\partial y_1}{\partial x_1} \ldots\right]^{\top} \\
     & =\left[\frac{\partial E}{\partial y_0} \sigma^{\prime}\left(x_0\right) \frac{\partial E}{\partial y_1} \sigma^{\prime}\left(x_1\right) \ldots\right]^{\top} \\
-    & =\frac{\partial E}{\partial y} \odot \sigma^{\prime}(\boldsymbol{x})
+    & =\frac{\partial E}{\partial y} \odot \sigma^{\prime}(\mathbf{x})
     \end{aligned}
     $$
 
@@ -811,18 +811,18 @@ def _(mo):
 
     $$
     \begin{aligned}
-    \frac{\partial E}{\partial \boldsymbol{x}} & =\frac{\partial E}{\partial \boldsymbol{y}} \frac{\partial \boldsymbol{y}}{\partial \boldsymbol{x}} \\
-    & =\boldsymbol{W}^{\top} \frac{\partial E}{\partial \boldsymbol{y}}
+    \frac{\partial E}{\partial \mathbf{x}} & =\frac{\partial E}{\partial \mathbf{y}} \frac{\partial \mathbf{y}}{\partial \mathbf{x}} \\
+    & =\mathbf{W}^{\top} \frac{\partial E}{\partial \mathbf{y}}
     \end{aligned}
     $$
 
     dado que
 
     $$
-    \frac{\partial \boldsymbol{y}}{\partial \boldsymbol{x}}=\frac{\partial(\boldsymbol{W} \boldsymbol{x}+\boldsymbol{b})}{\partial \boldsymbol{x}}=\boldsymbol{W}^{\top}
+    \frac{\partial \mathbf{y}}{\partial \mathbf{x}}=\frac{\partial(\mathbf{W} \mathbf{x}+\mathbf{b})}{\partial \mathbf{x}}=\mathbf{W}^{\top}
     $$
 
-    el resultado es $\boldsymbol{W}^{\top}$ y no $\boldsymbol{W}$ porque la derivada de una matriz por un vector, en la notación de denominador, es la transpuesta de la matriz en lugar de la matriz misma.
+    el resultado es $\mathbf{W}^{\top}$ y no $\mathbf{W}$ porque la derivada de una matriz por un vector, en la notación de denominador, es la transpuesta de la matriz en lugar de la matriz misma.
     """)
     return
 
@@ -835,23 +835,23 @@ def _(mo):
     Las ecuaciones 10.10 y 10.11 nos indican cómo propagar el término de error hacia atrás a través de la red. Sin embargo, el objetivo de la backpropagation es calcular cómo afectan al error los cambios en los pesos y los sesgos, de modo que podamos utilizar el descenso de gradiente. En concreto, para cada capa totalmente conectada, necesitamos expresiones para
 
     $$
-    \frac{\partial E}{\partial \boldsymbol{W}} \text { y } \frac{\partial E}{\partial \boldsymbol{b}}
+    \frac{\partial E}{\partial \mathbf{W}} \text { y } \frac{\partial E}{\partial \mathbf{b}}
     $$
 
     dado
 
     $$
-    \frac{\partial E}{\partial y} \text { and } \frac{\partial E}{\partial \boldsymbol{x}}
+    \frac{\partial E}{\partial y} \text { and } \frac{\partial E}{\partial \mathbf{x}}
     $$
 
     Comencemos con $\partial E / \partial \mathbf{b}$. Aplicando la regla de la cadena una vez más se obtiene
 
     $$
     \begin{aligned}
-    \frac{\partial E}{\partial \boldsymbol{b}} & =\frac{\partial E}{\partial \boldsymbol{y}} \frac{\partial \boldsymbol{y}}{\partial \boldsymbol{b}} \\
-    & =\frac{\partial E}{\partial \boldsymbol{y}} \frac{\partial(\boldsymbol{W} \boldsymbol{x}+\boldsymbol{b})}{\partial \boldsymbol{b}} \\
-    & =\frac{\partial E}{\partial \boldsymbol{y}}(\mathbf{0}+\mathbf{1}) \\
-    & =\frac{\partial E}{\partial \boldsymbol{y}}
+    \frac{\partial E}{\partial \mathbf{b}} & =\frac{\partial E}{\partial \mathbf{y}} \frac{\partial \mathbf{y}}{\partial \mathbf{b}} \\
+    & =\frac{\partial E}{\partial \mathbf{y}} \frac{\partial(\mathbf{W} \mathbf{x}+\mathbf{b})}{\partial \mathbf{b}} \\
+    & =\frac{\partial E}{\partial \mathbf{y}}(\mathbf{0}+\mathbf{1}) \\
+    & =\frac{\partial E}{\partial \mathbf{y}}
     \end{aligned}
     $$
 
@@ -867,14 +867,14 @@ def _(mo):
 
     $$
     \begin{aligned}
-    \frac{\partial E}{\partial \boldsymbol{W}} & =\frac{\partial E}{\partial \boldsymbol{y}} \frac{\partial \boldsymbol{y}}{\partial \boldsymbol{W}} \\
-    & =\frac{\partial E}{\partial \boldsymbol{y}} \frac{\partial(\boldsymbol{W} \boldsymbol{x}+\boldsymbol{b})}{\partial \boldsymbol{W}} \\
-    & =\frac{\partial E}{\partial \boldsymbol{y}}\left(\boldsymbol{x}^{\top}+\mathbf{0}\right) \\
-    & =\frac{\partial E}{\partial \boldsymbol{y}} \boldsymbol{x}^{\top}
+    \frac{\partial E}{\partial \mathbf{W}} & =\frac{\partial E}{\partial \mathbf{y}} \frac{\partial \mathbf{y}}{\partial \mathbf{W}} \\
+    & =\frac{\partial E}{\partial \mathbf{y}} \frac{\partial(\mathbf{W} \mathbf{x}+\mathbf{b})}{\partial \mathbf{W}} \\
+    & =\frac{\partial E}{\partial \mathbf{y}}\left(\mathbf{x}^{\top}+\mathbf{0}\right) \\
+    & =\frac{\partial E}{\partial \mathbf{y}} \mathbf{x}^{\top}
     \end{aligned}
     $$
 
-    La ecuación nos dice que el error debido a la matriz de pesos es el producto del error de la salida y de la entrada $\boldsymbol{x}$.
+    La ecuación nos dice que el error debido a la matriz de pesos es el producto del error de la salida y de la entrada $\mathbf{x}$.
     """)
     return
 
@@ -889,7 +889,7 @@ def _(mo):
     Para esto usamos el valor promedio de los errores para actualizar los pesos y sesgos al final de cada época o, como la implementaremos, minibatch.
 
     En general, sin embargo, para entrenar la red debemos realizar lo siguiente para cada muestra del minibatch:
-    - Propagación hacia adelante a través de la red para crear la salida. En el camino, necesitamos almacenar la entrada en cada capa, ya que la necesitamos para implementar la retropropagación (esto es, necesitamos $\boldsymbol{x}^{\top}$ de la ecuación 10.13)
+    - Propagación hacia adelante a través de la red para crear la salida. En el camino, necesitamos almacenar la entrada en cada capa, ya que la necesitamos para implementar la retropropagación (esto es, necesitamos $\mathbf{x}^{\top}$ de la ecuación 10.13)
     - Calcule el valor de la derivada de la función de pérdida —que en nuestro caso es el error cuadrático medio— para utilizarlo como el primer término de error en la retropropagación.
     - Recorra las capas de la red en orden inverso, calculando $\partial E / \partial \mathbf{W}$ y $\partial E / \partial \mathbf{b}$ para cada capa completamente conectada. Esos valores son acumulados para cada muestra en el minibatch $(\Delta W, \Delta b)$
     """)
@@ -903,12 +903,12 @@ def _(mo):
 
     $$
     \begin{aligned}
-    \boldsymbol{W} & \leftarrow \boldsymbol{W}-\eta\left(\frac{1}{m} \Delta \boldsymbol{W}\right) \\
-    \boldsymbol{b} & \leftarrow \boldsymbol{b}-\eta\left(\frac{1}{m} \Delta \boldsymbol{b}\right)
+    \mathbf{W} & \leftarrow \mathbf{W}-\eta\left(\frac{1}{m} \Delta \mathbf{W}\right) \\
+    \mathbf{b} & \leftarrow \mathbf{b}-\eta\left(\frac{1}{m} \Delta \mathbf{b}\right)
     \end{aligned}
     $$
 
-    con $\Delta \boldsymbol{W}$ y $\Delta \boldsymbol{b}$ siendo los errores acumulados a lo largo del minilote y $m$ siendo el tamaño del minilote.
+    con $\Delta \mathbf{W}$ y $\Delta \mathbf{b}$ siendo los errores acumulados a lo largo del minilote y $m$ siendo el tamaño del minilote.
 
     La repetición de pasos de descenso de gradiente conduce a un conjunto final de pesos y sesgos: una red entrenada.
     """)
