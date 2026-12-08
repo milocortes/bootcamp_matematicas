@@ -83,7 +83,7 @@ def _(np, plt):
     def f(x):
         return 6*x**2 - 12*x +3
 
-    X = np.linspace(-1, 3, 1000)
+    X = np.linspace(-3, 5, 1000)
     y = f(X)
 
     plt.plot(X, y, label = r'$f(x) = 6x^2 - 12x +3$')
@@ -175,17 +175,29 @@ def _(mo):
 
 
 @app.cell
-def _(X, f, mo, plt, y):
+def _(mo, np):
+    slider = mo.ui.slider(steps=np.linspace(0.003, 0.167, 1001), label="Tasa de Aprendizaje Slider")
+    return (slider,)
+
+
+@app.cell
+def _(mo, slider):
+    mo.vstack([slider, mo.md(f"Tasa de Aprendizaje: {slider.value}")])
+    return
+
+
+@app.cell
+def _(X, f, mo, plt, slider, y):
     ## Definimos la función de la primer derivada
     def df(x):
         return 12*x -12
 
     ## Definimos el punto de inicio
-    x = -0.9
-    x = xold = -0.9
+    x = -2.9
+    x = xold = -2.9
 
     ## Definimos tamaño de paso
-    rho = 0.16
+    rho = slider.value
 
     ## Definimos cantidad de iteraciones
     n = 20

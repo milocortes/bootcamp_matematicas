@@ -323,7 +323,6 @@ def _(mo):
     ], justify="center")
 
 
-
     return
 
 
@@ -499,6 +498,168 @@ def _(mo):
     </center>
     """)
     return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    /// admonition | Matrices Positivas (Negativas) (semi) definidas
+    Una matriz cuadrada $A$ es positiva definida si hay un escalar positivo $\alpha$ tal que
+
+    $$
+    x^T A x \geq \alpha x^T x, \text { para todo } x \in \mathbb{R}^n
+    $$
+
+    Es positiva semidefinida si
+
+    $$
+    x^T A x \geq 0 \text {, para todo } x \in \mathbb{R}^n
+    $$
+
+    - Una matriz simétrica es **positiva definida** si todos sus eigenvalores son positivos.
+    - Una matriz simétrica es **positiva semidefinida** si todos sus eigenvalores son no negativos.
+    ///
+    """)
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    /// admonition | Eigenvectores y eigenvalores
+    Un vector columna $\bar{x} \in \mathbb{R}^n$ es un eigenvector de una matriz $A \in \mathbb{R}^{n \times n}$ si se cumple la siguiente expresión para un escalar $\lambda$ :
+
+    $$
+    A \bar{x}=\lambda \bar{x}
+    $$
+
+    el escalar $\lambda$ es llamado eigenvalor.
+    ///
+    """)
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    /// admonition | Polinomio caracterı́stico
+    El polinomio característico de una matriz $A \in \mathbb{R}^{n \times n}$ es el polinomio de grado $n$ en $\lambda$ obtenido de expandir $\operatorname{det}(A-\lambda I)$
+
+    Note que este es un polinomio de grado $n$ siempre tiene $n$ raíces (ya sea repetidas o complejas).
+
+    Los eigenvalores son las $n$ raíces del polinomio característico de cualquier matriz $n \times n$.
+
+    El polinimio característico $f(\lambda)$ de una matriz $A \in \mathbb{R}^{n \times n}$ es un polinomio en $\lambda$ que toma la siguiente forma, donde $\lambda_1, \ldots, \lambda_n$ son eigenvalores de $A$ :
+
+    $$
+    \operatorname{det}(A-\lambda I)=\left(\lambda_1-\lambda\right)\left(\lambda_2-\lambda\right) \ldots\left(\lambda_n-\lambda\right)
+    $$
+    ///
+    """)
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    /// details | Ejemplo : Cálculo de eigenvectores y eigenvalores
+        type: info
+
+    La expresión $\lambda^2-2 \lambda-3$ puede ser reescrita como $(3-\lambda)(-1-\lambda)$. Al igualar esta expresión a cero,
+
+    $$
+    (3-\lambda)(-1-\lambda)=0
+    $$
+
+    tenemos que los eigenvalores (las raices del polinomio) son 3 y -1.
+    ///
+    """)
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    /// details | Ejemplo : Cálculo de condiciones para mínimos locales
+        type: info
+
+    Considera la función de Rosenbrock:
+
+    $$
+    f(\mathbf{x})=\left(1-x_1\right)^2+5\left(x_2-x_1^2\right)^2
+    $$
+
+    <center>
+    <img src="https://github.com/milocortes/bootcamp_matematicas/blob/2026/images/rosenbrock_02.png?raw=true" alt="\" width="300" height="300">
+    </center>
+
+
+    El punto $(1,1)$ satisface las condiciones de primer y segundo orden? El gradiente es:
+
+    $$
+    \begin{aligned}
+    \nabla f(\mathbf{x}) & =\left[\begin{array}{l}
+    \frac{\partial f}{\partial x_1} \\
+    \frac{\partial f}{\partial x_2}
+    \end{array}\right]=\left[\begin{array}{c}
+    -2\left(1-x_1\right)+20\left(x_2-x_1^2\right) x_1 \\
+    10\left(x_2-x_1^2\right)
+    \end{array}\right] \\
+    & =\left[\begin{array}{c}
+    2\left(10 x_1^3-10 x_1 x_2+x_1-1\right) \\
+    10\left(x_2-x_1^2\right)
+    \end{array}\right]
+    \end{aligned}
+    $$
+
+    Sustituyendo el punto $(1,1)$ en el gradiente, tenemos $\nabla f\left(\left[\begin{array}{ll}1 & 1\end{array}\right])=\left[\begin{array}{ll}0 & 0\end{array}\right]\right.$ de manera que satisface las condiciones de primer orden.
+
+    El hessiano de la función es
+
+    $$
+    \nabla^2 f(\mathbf{x})=\left[\begin{array}{cc}
+    \frac{\partial^f}{\partial x_1 \partial x_1} & \frac{\partial^f}{\partial x_1 \partial x_2} \\
+    \frac{\partial^f}{\partial x_2 \partial x_1} & \frac{\partial^f}{\partial x_2 \partial x_2}
+    \end{array}\right]=\left[\begin{array}{cc}
+    2\left(30 x_1^2-10 x_2+1\right) & 2\left(-10 x_1\right) \\
+    10\left(-2 x_1\right) & 10
+    \end{array}\right]
+    $$
+
+    Sustituyendo $(1,1)$ en el hessiano,
+
+    $$
+    \nabla^2 f(\mathbf{x})=\left[\begin{array}{cc}
+    42 & -20 \\
+    -20 & 10
+    \end{array}\right]
+    $$
+
+    Que es positiva definida, de forma que cumple con la condición de segundo orden.
+
+    $$
+    \nabla^2 f(\mathbf{x})-\lambda I=\left[\begin{array}{cc}
+    42-\lambda & -20 \\
+    -20 & 10-\lambda
+    \end{array}\right]
+    $$
+
+    El determinante $\operatorname{det}\left(\nabla^2 f(\mathbf{x})-\lambda I\right)$ es igual a :
+
+    $$
+    \begin{aligned}
+    \operatorname{det}\left(\nabla^2 f(\mathbf{x})-\lambda I\right) & =(42-\lambda)(10-\lambda)-(-20) *(-20) \\
+    & =420-42 \lambda-10 \lambda+\lambda^2-400 \\
+    & =\lambda^2-52 \lambda+20
+    \end{aligned}
+    $$
+
+    Con raices $\lambda_1=51,61249695$ y $\lambda_2=0,38750305$.
+
+    ///
+    """)
+    return
+
 
 if __name__ == "__main__":
     app.run()
